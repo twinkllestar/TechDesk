@@ -1,0 +1,35 @@
+
+# Build outputs
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# User-specific files
+*.userosscache
+*.sln.docstates
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local application settings
+appsettings.Development.json
+
+# IDE
+.vscode/
+
+# Personal learning notes
+FullRe.md

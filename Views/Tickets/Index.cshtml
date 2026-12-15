@@ -1,0 +1,79 @@
+@model IEnumerable<TechDesk.Models.Ticket>
+@{
+    ViewData["Title"] = "Tickets";
+}         @* @{...}  是 Razor Code Block 里面可以写多行 C# 代码*@
+@* razoe: told view - this is for accpepting Tickets  *@
+<div class="container-fluid py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <div>
+            <p class="text-uppercase text-muted small fw-semibold mb-1">Service desk</p>
+            <h1 class="h2 mb-1">Tickets</h1>
+            <p class="text-muted mb-0">Review support requests and their current ownership.</p>
+        </div>
+        <span class="badge rounded-pill text-bg-light border px-3 py-2">
+           @(Model.Count()) total    @* Model is a var from Razor view: return View(tickets); 
+                                     所以 Model 指向 Controller 传进来的 Ticket 集合。*@
+        </span>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white py-3">
+            <h2 class="h6 mb-0">All tickets</h2>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col">Ticket ID</th>
+                        <th scope="col">Title</th>
+                        <th scope="col">Category</th>
+                        <th scope="col">Priority</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Submitter</th>
+                        <th scope="col">Assigned technician</th>
+                        <th scope="col">Created</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Any())    @* return boolean *@
+                    {
+                        @foreach (var ticket in Model)
+                        {
+                            <tr>
+                                <td class="text-muted">#@ticket.TicketId</td>
+                                <td class="fw-semibold">@ticket.Title</td>
+                                <td>@ticket.Category</td>
+                                <td>
+                                    <span class="badge rounded-pill text-bg-light border">@ticket.Priority</span>
+                                </td>
+                                <td>
+                                    <span class="badge rounded-pill text-bg-primary">@ticket.Status</span>
+                                </td>
+                                <td>@ticket.Employee.FirstName @ticket.Employee.LastName</td>
+                                <td>
+                                    @if (ticket.AssignedTechnician is not null) 
+                                    {
+                                        @(ticket.AssignedTechnician.FirstName + " " + ticket.AssignedTechnician.LastName)
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">Unassigned</span>
+                                    }
+                                </td>
+                                <td class="text-nowrap">@ticket.CreatedAt.ToString("yyyy-MM-dd HH:mm") UTC</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-5">
+                                No tickets have been submitted yet.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
