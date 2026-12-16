@@ -40,8 +40,12 @@
                         @foreach (var ticket in Model)
                         {
                             <tr>
-                                <td class="text-muted">#@ticket.TicketId</td>
-                                <td class="fw-semibold">@ticket.Title</td>
+                                <td class="text-muted">
+                                    <a asp-controller="Tickets" asp-action="Details" asp-route-id="@ticket.TicketId" class="text-decoration-none">#@ticket.TicketId</a>
+                                </td>
+                                <td class="fw-semibold">
+                                    <a asp-controller="Tickets" asp-action="Details" asp-route-id="@ticket.TicketId" class="text-decoration-none">@ticket.Title</a>
+                                </td>
                                 <td>@ticket.Category</td>
                                 <td>
                                     <span class="badge rounded-pill text-bg-light border">@ticket.Priority</span>

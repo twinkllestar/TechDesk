@@ -31,4 +31,26 @@ public class TicketsController : Controller //inherit some functions from asp co
         return View(tickets);// 它创建一个 MVC View Result，并将 tickets 作为 Model 数据交给 View Rendering 系统。
         // deaultly looking for Views/Tickets/Index.cshtml
     }
+
+    public async Task<IActionResult> Details(int? id)// id could be int or null
+    {
+        if (id is null)
+        {
+            return NotFound();
+        }
+
+        var ticket = await _context.Tickets
+            .AsNoTracking()
+            .Include(ticket => ticket.Employee)
+            .Include(ticket => ticket.Asset)
+            .Include(ticket => ticket.AssignedTechnician)
+            .FirstOrDefaultAsync(ticket => ticket.TicketId == id);
+
+        if (ticket is null)
+        {
+            return NotFound();
+        }
+
+        return View(ticket);
+    }
 }
